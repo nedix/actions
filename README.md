@@ -26,6 +26,7 @@ A policy is needed because the `update-dependencies` workflow uses the `pull_req
 1. Press **New policy**.
 1. Name the new policy `update-dependencies`.
 1. Add workflow target `.github/workflows/update-dependencies.yml`.
+1. Restrict events to `pull_request_target`, `merge_group`, `schedule` and `workflow_dispatch`.
 1. Press **create**.
 
 
