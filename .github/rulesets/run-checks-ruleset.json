@@ -1,7 +1,12 @@
 {
     "name": "Run checks",
-    "target": "branch",
-    "enforcement": "active",
+    "bypass_actors": [
+        {
+            "actor_id": 5,
+            "actor_type": "RepositoryRole",
+            "bypass_mode": "always"
+        }
+    ],
     "conditions": {
         "ref_name": {
             "include": [
@@ -9,6 +14,7 @@
             ]
         }
     },
+    "enforcement": "active",
     "rules": [
         {
             "type": "required_status_checks",
@@ -22,5 +28,6 @@
                 ]
             }
         }
-    ]
+    ],
+    "target": "branch"
 }
