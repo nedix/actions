@@ -52,8 +52,7 @@ This repository provides reusable GitHub Actions and workflow files that you can
 1. Under **Permissions** in the **Repositories** section, click **Add permissions** and use the table below.
 1. For organization-owned repositories, also grant **Members: Read-only** under **Organization permissions**, as listed in [Renovate's fine-grained token permissions](https://docs.renovatebot.com/modules/platform/github/#running-using-a-fine-grained-token).
 1. Press **Generate token**.
-1. In the repository, navigate to **Settings > Secrets and variables > Actions**.
-1. Add the token as a repository secret named `GH_PAT`.
+1. In the repository, navigate to **Settings > Secrets and variables > Actions** and add the token as a repository secret named `GH_PAT`.
 
 | **Permission**    | **Access**     | **Purpose**                                                            |
 |-------------------|----------------|------------------------------------------------------------------------|
