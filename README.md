@@ -1,8 +1,6 @@
 # actions
 
-## Overview
-
-This repository provides reusable GitHub Actions and workflow files you can copy into your own repository.
+This repository provides reusable GitHub Actions and workflow files that you can copy into your own repository.
 
 - `activate-workflows`: Re-enable workflows that GitHub disabled due to inactivity.
 - `perform-checks`: Run a configurable test command for pull requests and merge queues.
@@ -17,6 +15,57 @@ This repository provides reusable GitHub Actions and workflow files you can copy
 
 
 ## Configuration
+
+### App permissions
+
+1. Create a [GitHub App](https://github.com/settings/apps/new) in the developer settings.
+1. Disable **Webhook**.
+1. Under **Repository permissions**, grant the permissions listed below.
+1. For organization-owned repositories, also grant **Members: Read-only** under **Organization permissions**, as documented in [Renovate's GitHub authentication guidance](https://docs.renovatebot.com/modules/platform/github/#authentication).
+1. Install the app and give it access to the repository that runs the workflows.
+1. In the app's settings, find the **App ID** and generate a private key (`.pem` file).
+1. In the repository, navigate to **Settings > Secrets and variables > Actions** and add two repository secrets:
+   - `GH_APP_ID`: The App ID.
+   - `GH_APP_PEM`: The contents of the private key file.
+
+| **Permission**    | **Access**     | **Purpose**                                                            |
+|-------------------|----------------|------------------------------------------------------------------------|
+| Actions           | Read and write | List and re-enable inactive workflows.                                 |
+| Administration    | Read-only      | Read branch-protection settings for Renovate.                          |
+| Checks            | Read and write | Read and report check results for Renovate's merge decisions.          |
+| Commit statuses   | Read and write | Read and report Renovate commit statuses.                              |
+| Contents          | Read and write | Push Renovate branches and create version tags.                        |
+| Dependabot alerts | Read-only      | Read Dependabot alerts for Renovate security updates, if enabled.      |
+| Issues            | Read and write | Create and update Renovate issues, including the Dependency Dashboard. |
+| Merge queues      | Read and write | Only if Renovate adds pull requests to a merge queue.                  |
+| Metadata          | Read-only      | Read repository metadata (automatically granted).                      |
+| Pull requests     | Read and write | Open, update, and merge dependency pull requests.                      |
+| Workflows         | Read and write | Update dependencies in `.github/workflows/`.                           |
+
+
+### PAT permissions
+
+1. Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) in the developer settings.
+1. Under **Resource owner**, choose the account or organization that owns the repository.
+1. Under **Repository access**, choose **Only select repositories** or **All repositories**.
+1. Under **Permissions** in the **Repositories** section, click **Add permissions** and use the table below.
+1. For organization-owned repositories, also grant **Members: Read-only** under **Organization permissions**, as listed in [Renovate's fine-grained token permissions](https://docs.renovatebot.com/modules/platform/github/#running-using-a-fine-grained-token).
+1. Press **Generate token**.
+1. In the repository, navigate to **Settings > Secrets and variables > Actions**.
+1. Add the token as a repository secret named `GH_PAT`.
+
+| **Permission**    | **Access**     | **Purpose**                                                            |
+|-------------------|----------------|------------------------------------------------------------------------|
+| Actions           | Read and write | List and re-enable inactive workflows.                                 |
+| Commit statuses   | Read and write | Read and report Renovate commit statuses.                              |
+| Contents          | Read and write | Push Renovate branches and create version tags.                        |
+| Dependabot alerts | Read-only      | Read Dependabot alerts for Renovate security updates, if enabled.      |
+| Issues            | Read and write | Create and update Renovate issues, including the Dependency Dashboard. |
+| Merge queues      | Read and write | Only if Renovate adds pull requests to a merge queue.                  |
+| Metadata          | Read-only      | Read repository metadata (automatically granted).                      |
+| Pull requests     | Read and write | Open, update, and merge dependency pull requests.                      |
+| Workflows         | Read and write | Update dependencies in `.github/workflows/`.                           |
+
 
 ### Policies
 
@@ -41,55 +90,3 @@ A policy is needed because the `update-dependencies` workflow uses the `pull_req
 | REGISTRY_PATH     | Package publication   | github.repository | No                |
 | REGISTRY_USERNAME | Package publication   | github.author     | No                |
 | REGISTRY_PASSWORD | Package publication   | github.token      | No                |
-
-
-### App permissions
-
-1. Create a GitHub App in the owning account or organization's developer settings.
-1. Disable its **Webhook**; these workflows do not use one.
-1. Under **Permissions & events**, grant the permissions listed below. For an organization-owned repository, also grant the organization permission described below.
-1. Install the app and give it access to the repository that runs the workflows.
-1. In the app's settings, find the **App ID** and generate a private key (`.pem` file).
-1. In the repository, navigate to **Settings > Secrets and variables > Actions** and add two repository secrets:
-   - GH_APP_ID: The App ID.
-   - GH_APP_PEM: The contents of the private key file.
-
-| **Permission**    | **Access**     | **Purpose**                                                            |
-|-------------------|----------------|------------------------------------------------------------------------|
-| Actions           | Read and write | List and re-enable inactive workflows.                                 |
-| Administration    | Read-only      | Read branch-protection settings for Renovate.                          |
-| Checks            | Read and write | Read and report check results for Renovate's merge decisions.          |
-| Commit statuses   | Read and write | Read and report Renovate commit statuses.                              |
-| Contents          | Read and write | Push Renovate branches and create version tags.                        |
-| Dependabot alerts | Read-only      | Read Dependabot alerts for Renovate security updates, if enabled.      |
-| Issues            | Read and write | Create and update Renovate issues, including the Dependency Dashboard. |
-| Merge queues      | Read and write | Only if Renovate adds pull requests to a merge queue.                  |
-| Metadata          | Read-only      | Read repository metadata (automatically granted).                      |
-| Pull requests     | Read and write | Open, update, and merge dependency pull requests.                      |
-| Workflows         | Read and write | Update dependencies in `.github/workflows/`.                           |
-
-In an organization-owned repository, also grant **Members: Read-only** under **Organization permissions**, as documented in [Renovate's GitHub authentication guidance](https://docs.renovatebot.com/modules/platform/github/#authentication).
-
-
-### PAT permissions
-
-1. Create a fine-grained personal access token.
-1. Under **Resource owner**, choose the account or organization that owns the repository.
-1. Under **Repository access**, choose **Only select repositories** 
-1. Select the repository that runs the workflows.
-1. Under **Permissions**, grant the permissions listed below.
-1. Press **Generate token**.
-1. In the repository, navigate to **Settings > Secrets and variables > Actions** 
-1. Add the token as a repository secret named `GH_PAT`.
-
-| **Permission**    | **Access**     | **Purpose**                                                            |
-|-------------------|----------------|------------------------------------------------------------------------|
-| Actions           | Read and write | List and re-enable inactive workflows.                                 |
-| Commit statuses   | Read and write | Read and report Renovate commit statuses.                              |
-| Contents          | Read and write | Push Renovate branches and create version tags.                        |
-| Dependabot alerts | Read-only      | Read Dependabot alerts for Renovate security updates, if enabled.      |
-| Issues            | Read and write | Create and update Renovate issues, including the Dependency Dashboard. |
-| Merge queues      | Read and write | Only if Renovate adds pull requests to a merge queue.                  |
-| Metadata          | Read-only      | Read repository metadata (automatically granted).                      |
-| Pull requests     | Read and write | Open, update, and merge dependency pull requests.                      |
-| Workflows         | Read and write | Update dependencies in `.github/workflows/`.                           |
