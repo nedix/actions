@@ -5,16 +5,17 @@ This repository provides reusable GitHub Actions and workflow files that you can
 - `activate-workflows`: Re-enable workflows that GitHub disabled due to inactivity.
 - `perform-checks`: Run a configurable test command for pull requests and merge queues.
 - `publish-package`: Build and push container images to a registry when a version tag is pushed.
-- `update-dependencies`: Use [Renovate](https://github.com/renovatebot/renovate) to open and update dependency pull requests, with shared defaults in `renovate-base.json5`.
+- `update-dependencies`: Use [Renovate](https://github.com/renovatebot/renovate) to open and update dependency pull requests, with shared defaults in [renovate-base.json5](https://raw.githubusercontent.com/nedix/actions/main/renovate-base.json5).
 
 
 ## Getting started
 
-1. Start out by copying `./github/workflows/*` to your repository.
+1. Start out by copying `.github/workflows/*` to your repository.
 1. Create [secrets](#secrets) containing GitHub app credentials or a personal access token.
+1. Import the [rulesets](#rulesets) that protect the branches the workflows run on.
 
 
-## Configuration
+## Setup
 
 ### App permissions
 
@@ -77,6 +78,22 @@ A policy is needed because the `update-dependencies` workflow uses the `pull_req
 1. Add workflow target `.github/workflows/update-dependencies.yml`.
 1. Restrict events to `pull_request_target`, `merge_group`, `schedule` and `workflow_dispatch`.
 1. Press **create**.
+
+
+## Rulesets
+
+Each file in `.github/rulesets/` is a repository ruleset in the import format.
+
+| **File**                                                                                                                 | **Purpose**                                                                       |
+|--------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
+| [run-checks-ruleset.json](https://raw.githubusercontent.com/nedix/actions/main/.github/rulesets/run-checks-ruleset.json) | Requires the `Run checks` status check on `main` before a pull request can merge. |
+
+1. Download a file from the table with whichever tool you prefer.
+1. In the repository, navigate to **Settings > Rulesets**.
+1. Press **New ruleset**
+1. Press **Import a ruleset**.
+1. Select the downloaded JSON file.
+1. Press **Create**.
 
 
 ### Secrets
