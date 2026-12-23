@@ -49,7 +49,7 @@ runs:
         action: renovatebot/github-action@v46.3.10
         attempt_limit: 3
         with: |
-          renovate-version: 45.49.7
+          renovate-version: 45.49.12
           token: ${{ inputs.token }}
 
     - id: save-change-count
